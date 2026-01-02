@@ -1,0 +1,416 @@
+///  js
+
+"use strict";
+
+const members = [];
+const shufflingArray = [];
+
+const addMemberBtn = document.querySelector(".add-member");
+const showMemberBtn = document.querySelector(".show-member");
+const shuffleBtn = document.querySelector(".shuffle-member");
+const findFriendBtn = document.querySelector(".find");
+
+const sectionOne = document.querySelector(".section-one");
+const listSection = document.querySelector(".list-section");
+const friendViewSection = document.querySelector(".friend-view-section");
+const findSection = document.querySelector(".find-section");
+const topSection = document.querySelector(".top-section");
+
+const inputMember = document.querySelector(".each-member");
+const findFriend = document.querySelector(".find-friend");
+
+const memberList = document.querySelector(".member-list");
+const finalView = document.querySelector(".final-view");
+
+let myName;
+let shuffledArray;
+let match;
+
+addMemberBtn.addEventListener("click", function () {
+  // console.log(inputMember.value.length);
+  if (inputMember.value.length) {
+    members.push(inputMember.value.toUpperCase());
+    shufflingArray.push(inputMember.value.toUpperCase());
+    inputMember.value = "";
+  }
+  // console.log(members);
+  // if(members.length > 1) {
+  //     shuffle();
+  // }
+});
+
+showMemberBtn.addEventListener("click", function () {
+  // console.log(members);
+  memberList.innerHTML = "";
+  members.forEach((element) => {
+    memberList.insertAdjacentHTML("beforeend", `<span>${element}</span>`);
+  });
+  if (members.length > 0) listSection.classList.toggle("hide");
+});
+
+shuffleBtn.addEventListener("click", shuffle);
+
+findFriendBtn.addEventListener("click", function () {
+  myName = findFriend.value.toUpperCase();
+  // console.log(myName);
+  findFriend.value = "";
+
+  let found = members.findIndex((el) => {
+    return el === myName;
+  });
+  // console.log(found);
+
+  if (found !== -1) {
+    // friendViewSection.classList.remove("hide");
+    // console.log(members[found])
+    // console.log(shuffledArray[found]);
+    const html = `<span>${shuffledArray[found]} </span>`;
+    // console.log(html);
+    setTimeout(() => {
+      friendViewSection.classList.remove("hide");
+      finalView.insertAdjacentHTML("beforeend", html);
+    }, 3000);
+
+    setTimeout(() => {
+      finalView.innerHTML = "";
+      friendViewSection.classList.add("hide");
+    }, 8000);
+  } else {
+    const html2 = `<span>${"You are not in the List"}</span>`;
+    setTimeout(() => {
+      friendViewSection.classList.remove("hide");
+      finalView.insertAdjacentHTML("beforeend", html2);
+    }, 3000);
+
+    setTimeout(() => {
+      finalView.innerHTML = "";
+      friendViewSection.classList.add("hide");
+    }, 8000);
+  }
+});
+
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    let temp = array[i];
+    array[i] = array[j];
+    array[j] = temp;
+  }
+
+  console.log(array);
+
+  return array;
+}
+
+function positionCheck(arr1, arr2) {
+  let result = false;
+  for (let i = 0; i < arr1.length; i++) {
+    if (arr1[i] === arr2[i]) {
+      return true;
+    } else {
+      result = false;
+    }
+  }
+  console.log(result);
+
+  return result;
+}
+
+function shuffle() {
+  if (members.length > 1) {
+    shuffledArray = shuffleArray(shufflingArray);
+    // console.log(shuffledArray, members);
+
+    match = positionCheck(members, shuffledArray);
+    // console.log(match);
+
+    while (match) {
+      shuffledArray = shuffleArray(shufflingArray);
+      match = positionCheck(members, shuffledArray);
+      // console.log(shuffledArray, members);
+    }
+    // console.log('Final result');
+    // console.log(members)
+    // console.log(shuffledArray)
+    // topSection.classList.add("hide");
+    findSection.classList.remove("hide");
+  }
+}
+
+
+////   HTML
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <img
+      src="https://images.unsplash.com/photo-1551582045-6ec9c11d8697?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1965&q=80"
+      alt=""
+      class="bg"
+    />
+
+    <div class="row">
+      <div class="col list-section hide">
+        <div class="login-form">
+          <form action="#">
+            <h4 class="modal-title">List</h4>
+            <ul class="list-group">
+              <li class="list-group-item list-group-item-primary">
+                <div class="row member-list"></div>
+              </li>
+            </ul>
+          </form>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="login-form">
+          <form action="#">
+            <h4 class="modal-title">Find Your Christmas Friend</h4>
+            <div class="top-section">
+              <div class="section-one">
+                <div class="add-Section">
+                  <div class="form-group">
+                    <!-- <select name="" id="">
+                      <option value="">Amith</option>
+                      <option value="">Jinu</option>
+                      <option value="">Sudheesh</option>
+                    </select> -->
+                    <input
+                      type="text"
+                      class="form-control each-member"
+                      placeholder="Add your name"
+                      required="required"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <div class="d-grid gap-2 d-md-block">
+                      <button class="btn btn-primary add-member" type="button">
+                        Add Member
+                      </button>
+                      <button class="btn btn-primary show-member" type="button">
+                        Show members
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="shuffle-section">
+                <div class="form-group">
+                  <div class="d-grid gap-2 d-md-block">
+                    <button
+                      class="btn btn-primary shuffle-member"
+                      type="button"
+                    >
+                      Shuffle!
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="find-section hide">
+              <div class="form-group">
+                <input
+                  type="text"
+                  class="form-control find-friend"
+                  placeholder="Enter your name to find your friend!"
+                  required="required"
+                />
+              </div>
+
+              <div class="form-group">
+                <div class="d-grid gap-2 d-md-block">
+                  <button class="btn btn-primary find" type="button">
+                    Find My Friend
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col friend-view-section hide">
+        <div class="login-form">
+          <form action="#">
+            <h4 class="modal-title">Your Christmas Friend is :</h4>
+            <div class="alert alert-danger final-view" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
+      crossorigin="anonymous"
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
+
+////// css
+
+body {
+  font-family: sans-serif;
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  transition: all 725ms ease-in-out;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: bolder;
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: tomato;
+}
+
+button {
+  cursor: pointer;
+  appearance: none;
+  border-radius: 4px;
+  font-size: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid navy;
+  background-color: dodgerblue;
+  color: white;
+}
+.final-view {
+  margin-bottom: 1.5rem;
+  color: red;
+  font-size: large;
+  border-radius: 10px;
+  font-style: italic;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-family: Montserrat;
+}
+
+.bg {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+body {
+  color: #999;
+  background: #f5f5f5;
+  font-family: "Varela Round", sans-serif;
+}
+.form-control {
+  box-shadow: none;
+  border-color: #ddd;
+}
+.form-control:focus {
+  border-color: #4aba70;
+}
+.login-form {
+  width: 450px;
+  margin: 0 auto;
+  padding: 30px 0;
+}
+.login-form form {
+  color: #434343;
+  border-radius: 1px;
+  margin-bottom: 15px;
+  background: #fff;
+  border: 1px solid #f3f3f3;
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+  padding: 30px;
+  border-radius: 45px 15px;
+}
+.login-form h4 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+.login-form .avatar {
+  color: #fff;
+  margin: 0 auto 30px;
+  text-align: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  z-index: 9;
+  background: #4aba70;
+  padding: 15px;
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+}
+.login-form .avatar i {
+  font-size: 62px;
+}
+.login-form .form-group {
+  margin-bottom: 20px;
+}
+.login-form .form-control,
+.login-form .btn {
+  min-height: 40px;
+  border-radius: 2px;
+  transition: all 0.5s;
+}
+.login-form .close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+.login-form .btn {
+  background: #4aba70;
+  border: none;
+  line-height: normal;
+}
+.login-form .btn:hover,
+.login-form .btn:focus {
+  background: #42ae68;
+}
+.login-form .checkbox-inline {
+  float: left;
+}
+.login-form input[type="checkbox"] {
+  margin-top: 2px;
+}
+.login-form .forgot-link {
+  float: right;
+}
+.login-form .small {
+  font-size: 13px;
+}
+.login-form a {
+  color: #4aba70;
+}
+
+.hide {
+  opacity: 0;
+}
